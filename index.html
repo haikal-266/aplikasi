@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interaktif</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="led-grid-container" id="ledGridContainer"></div> 
+
+    <div id="openingScreen" class="opening-screen">
+        <h2 class="opening-question">WOULD YOU LIKE TO PLAY?</h2>
+        <div class="opening-options">
+            <button class="opening-btn" id="yesBtn" onclick="startGame()" onmouseenter="moveArrow('yes')" onmouseleave="removeArrow()">YES</button>
+            <button class="opening-btn" id="noBtn" onclick="exitGame()" onmouseenter="moveArrow('no')" onmouseleave="removeArrow()">NO</button>
+        </div>
+    </div>
+
+    <button id="musicToggleBtn" class="music-toggle-btn" onclick="toggleMusic()" style="display: none;">🎵</button>    
+    <img src="spellbook.gif" alt="pixel decoration 1" class="pixel-gif pixel-gif-left" id="pixelGif1" style="display: none;">
+    <img src="gif buku.gif" alt="pixel decoration 2" class="pixel-gif pixel-gif-right" id="pixelGif2" style="display: none;">
+    <img src="gif cp 1.gif" alt="menu decoration" class="menu-decor-gif menu-decor-left-bottom" id="menuDecorLeftBottom" style="display: none;">
+    <img src="gif cp 2.gif" alt="menu decoration 2" class="menu-decor-gif menu-decor-right-bottom" id="menuDecorRightBottom2" style="display: none;">
+        
+    <audio id="menuMusic" src="backsound.mp3" loop></audio>
+    <audio id="gameOverMusic" src="gameover.mp3" loop></audio>
+    <audio id="goodScoreMusic" src="kemenangan.mp3" loop></audio>
+    
+    <div id="tryAgainGifScreen" class="fullscreen-gif-overlay" style="display: none;">
+        <img src="game over.gif" alt="Try Again GIF" class="fullscreen-gif">
+        <button class="fullscreen-gif-btn" onclick="backToMenuFromTryAgain()">TRY AGAIN</button>
+    </div>
+
+    <div class="container" id="mainContainer" style="display: none;">
+        <img src="gif kucing.gif" alt="kucing pixel" class="cat-gif" id="catGif">
+        <h1>🎯 Quiz Interaktif</h1>
+                
+        <div id="categorySelection" class="category-selection">
+            <button class="category-btn" onclick="startQuiz('math')">Matematika</button>
+            <button class="category-btn" onclick="startQuiz('history')">Sejarah</button>
+            <button class="category-btn" onclick="startQuiz('english')">Bahasa Inggris</button>
+        </div>
+        
+        <div id="loadingScreen" class="loading-screen">
+            <img src="sonic.gif" alt="Loading" class="loading-gif">
+            <p class="loading-text">Memuat soal...</p>
+        </div>
+        
+        <div id="quizContainer" class="quiz-container">
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Soal Berikutnya</button>
+            
+            <div class="result-image-container" id="resultImageContainer" style="display: none;">
+                <img src="" alt="Result" class="result-image" id="resultImage">
+            </div>
+            
+            <div class="score" id="score"></div>
+            <button class="back-btn" onclick="backToMenu()">Kembali ke Menu</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
